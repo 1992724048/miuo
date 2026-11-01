@@ -59,16 +59,14 @@ class _DownloadPageState extends State<DownloadPage> {
 
   Widget _buildBottomBar() {
     return FloatingNavigation(
+      elevation: 2,
       alignment: .bottomLeft,
       direction: .horizontal,
       items: _buildBottomBarActions(),
-      child: Padding(
-        padding: const EdgeInsetsGeometry.only(bottom: 80),
-        child: PageView(
-          controller: _pageController,
-          onPageChanged: (i) => setState(() => _pageIndex = i),
-          children: _pages,
-        ),
+      child: PageView(
+        controller: _pageController,
+        onPageChanged: (i) => setState(() => _pageIndex = i),
+        children: _pages,
       ),
     );
   }

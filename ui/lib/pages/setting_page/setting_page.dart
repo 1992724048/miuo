@@ -17,6 +17,7 @@ class _SettingPageState extends State<SettingPage> {
 
   Widget _buildBottomBar() {
     return FloatingNavigation(
+      elevation: 2,
       alignment: .bottomLeft,
       direction: .horizontal,
       items: [

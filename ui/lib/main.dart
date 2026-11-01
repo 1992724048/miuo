@@ -68,7 +68,7 @@ class UI extends StatelessWidget {
       //showPerformanceOverlay: kDebugMode,
       title: 'miuo',
       theme: light,
-      darkTheme: dark,
+      darkTheme: light,
       home: MainPage(),
     );
   }

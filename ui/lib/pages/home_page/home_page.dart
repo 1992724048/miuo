@@ -17,6 +17,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildBottomBar() {
     return FloatingNavigation(
+      elevation: 2,
       alignment: .bottomLeft,
       direction: .horizontal,
       items: [

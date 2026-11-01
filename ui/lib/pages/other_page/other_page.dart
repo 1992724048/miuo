@@ -15,6 +15,7 @@ class _OtherPageState extends State<OtherPage> {
 
   Widget _buildBottomBar() {
     return FloatingNavigation(
+      elevation: 2,
       alignment: .bottomLeft,
       direction: .horizontal,
       items: [

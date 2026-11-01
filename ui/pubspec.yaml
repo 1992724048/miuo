@@ -27,7 +27,6 @@ flutter:
     - assets/imgs/
     - assets/imgs/icon.png
     - assets/fonts/
-    - assets/icons/
     - assets/sounds/
     - assets/fonts/HarmonyOS_Sans_SC_Regular.ttf
 

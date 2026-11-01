@@ -24,6 +24,8 @@ class $AssetsGenAssetsImgs {
 
   final AssetGenImage alex = const AssetGenImage('assets/imgs/alex.png');
   final AssetGenImage icon = const AssetGenImage('assets/imgs/icon.png');
+  final AssetGenImage javaEditionIcon = const AssetGenImage('assets/imgs/java_edition_icon.png');
+  final AssetGenImage javaEditionSnapshotIcon = const AssetGenImage('assets/imgs/java_edition_snapshot_icon.png');
   final AssetGenImage neoforged = const AssetGenImage('assets/imgs/neoforged.png');
 }
 

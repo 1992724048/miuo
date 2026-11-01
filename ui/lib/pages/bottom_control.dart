@@ -44,6 +44,7 @@ class _BottomControlState extends State<BottomControl> {
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme;
     return FloatingNavigation(
+      elevation: 2,
       items: _buildToolBarActions(),
       alignment: .bottomEnd,
       direction: .horizontal,
@@ -94,17 +95,46 @@ class _BottomControlState extends State<BottomControl> {
     return SizedBox(
       width: 38,
       height: 38,
-      child: IconButton.filled(
-        icon: _isStart
-            ? const Icon(Icons.stop_sharp, size: 20)
-            : const Icon(Icons.arrow_right),
-        padding: .zero,
-        iconSize: 32,
-        tooltip: '启动游戏',
+      child: ElevatedButton(
         onPressed: () => setState(() => _isStart = !_isStart),
         style: IconButton.styleFrom(
-          backgroundColor: _isStart ? color.error : null,
+          padding: EdgeInsets.zero,
+          backgroundColor: _isStart ? color.error : color.primary,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        ),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          reverseDuration: const Duration(milliseconds: 200),
+          switchInCurve: Curves.easeOutBack,
+          switchOutCurve: Curves.easeIn,
+          transitionBuilder: (child, animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.4, end: 1.0).animate(animation),
+                child: RotationTransition(
+                  turns: Tween<double>(
+                    begin: -0.25,
+                    end: 0.0,
+                  ).animate(animation),
+                  child: child,
+                ),
+              ),
+            );
+          },
+          child: _isStart
+              ? Icon(
+                  Icons.stop_sharp,
+                  key: const ValueKey('stop'),
+                  size: 20,
+                  color: color.onPrimary,
+                )
+              : Icon(
+                  Icons.arrow_right,
+                  key: const ValueKey('play'),
+                  size: 32,
+                  color: color.onPrimary,
+                ),
         ),
       ),
     );
@@ -162,66 +192,70 @@ class _BottomControlState extends State<BottomControl> {
     bool? offline,
     VoidCallback onPressed,
   ) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 156,
-          height: 38,
-          child: Stack(
-            children: [
-              Container(
-                height: 38,
-                padding: const EdgeInsets.all(5),
-                color: color.onPrimary,
-                child: Row(
-                  children: [
-                    Image.asset(img, height: 40),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
+    return Material(
+      elevation: 2,
+      shadowColor: color.shadow.withValues(alpha: 0.50),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 156,
+            height: 38,
+            child: Stack(
+              children: [
+                Container(
+                  height: 38,
+                  padding: const EdgeInsets.all(5),
+                  color: color.onPrimary,
+                  child: Row(
+                    children: [
+                      Image.asset(img, height: 40),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              if (offline != null)
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  child: Container(
-                    width: 5,
-                    height: 5,
-                    color: offline ? Colors.grey : Colors.green,
+                    ],
                   ),
                 ),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 38,
-          width: 38,
-          child: IconButton.filled(
-            onPressed: onPressed,
-            style: IconButton.styleFrom(
-              padding: EdgeInsets.zero,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.zero,
-              ),
+                if (offline != null)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    child: Container(
+                      width: 5,
+                      height: 5,
+                      color: offline ? Colors.grey : Colors.green,
+                    ),
+                  ),
+              ],
             ),
-            tooltip: tooltip,
-            icon: icon,
           ),
-        ),
-      ],
+          SizedBox(
+            height: 38,
+            width: 38,
+            child: IconButton.filled(
+              onPressed: onPressed,
+              style: IconButton.styleFrom(
+                padding: EdgeInsets.zero,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.zero,
+                ),
+              ),
+              tooltip: tooltip,
+              icon: icon,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
