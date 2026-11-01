@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:ui/assets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ui/pages/tag.dart';
@@ -40,6 +38,7 @@ class _MainPageState extends State<MainPage> {
         style: IconButton.styleFrom(
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         ),
+        tooltip: '置顶',
       ),
       IconButton(
         onPressed: () async {
@@ -49,6 +48,7 @@ class _MainPageState extends State<MainPage> {
         style: IconButton.styleFrom(
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         ),
+        tooltip: '最小化',
       ),
       IconButton(
         onPressed: () async {
@@ -58,6 +58,7 @@ class _MainPageState extends State<MainPage> {
         style: IconButton.styleFrom(
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         ),
+        tooltip: '关闭',
       ),
     ];
   }

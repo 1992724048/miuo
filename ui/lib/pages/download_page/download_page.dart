@@ -18,6 +18,7 @@ class _DownloadPageState extends State<DownloadPage> {
     GameDownload(),
     GameDownload(),
     GameDownload(),
+    GameDownload(),
   ];
 
   static const _pageActions = [

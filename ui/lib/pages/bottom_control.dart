@@ -17,6 +17,7 @@ class BottomControl extends StatefulWidget {
 }
 
 class _BottomControlState extends State<BottomControl> {
+  bool _isStart = false;
   int _pageIndex = 0;
   late final PageController _pageController = PageController();
   final List<Widget> _pages = [
@@ -46,7 +47,7 @@ class _BottomControlState extends State<BottomControl> {
       items: _buildToolBarActions(),
       alignment: .bottomEnd,
       direction: .horizontal,
-      customButton: _buildMenuButton(),
+      customButton: _buildMenuButton(color),
       child: Stack(
         fit: .expand,
         children: [
@@ -89,17 +90,20 @@ class _BottomControlState extends State<BottomControl> {
     }).toList();
   }
 
-  Widget _buildMenuButton() {
+  Widget _buildMenuButton(ColorScheme color) {
     return SizedBox(
       width: 38,
       height: 38,
       child: IconButton.filled(
-        icon: const Icon(Icons.arrow_right),
+        icon: _isStart
+            ? const Icon(Icons.stop_sharp, size: 20)
+            : const Icon(Icons.arrow_right),
         padding: .zero,
         iconSize: 32,
         tooltip: '启动游戏',
-        onPressed: () => {},
+        onPressed: () => setState(() => _isStart = !_isStart),
         style: IconButton.styleFrom(
+          backgroundColor: _isStart ? color.error : null,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         ),
       ),
@@ -131,7 +135,7 @@ class _BottomControlState extends State<BottomControl> {
       'Alex',
       '编辑账户',
       Assets.assets.imgs.alex.keyName,
-      const Icon(Icons.edit_outlined, size: 20),
+      const Icon(Icons.edit_outlined, size: 18),
       false,
       () => {},
     );
