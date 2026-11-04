@@ -161,11 +161,12 @@ class _NavigationState extends State<Navigation>
     double centerOf(int i) => i * tabWidth + tabWidth / 2;
 
     final center = lerpDouble(centerOf(fromIndex), centerOf(toIndex), t)!;
-    const blockRatio = 1;
     const stretchFactor = 0.9;
-    final blockWidth = tabWidth * blockRatio;
-    final expansion = math.max(math.sin(t * math.pi), _scrollFactor.value);
-    final width = blockWidth + tabWidth * expansion * stretchFactor;
+    final maxStretch = 2 * math.min(t, 1 - t) * tabWidth;
+    final desiredStretch = _scrollFactor.value * stretchFactor * tabWidth;
+    final stretch = math.min(desiredStretch, maxStretch);
+
+    final width = tabWidth + stretch;
 
     return Positioned(
       left: center - width / 2,

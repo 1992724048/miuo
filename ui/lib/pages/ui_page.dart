@@ -1,6 +1,5 @@
 import 'package:ui/assets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:ui/widgets/tag.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'bottom_control.dart';

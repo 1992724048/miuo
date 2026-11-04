@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_smooth_wheel_scroll/flutter_smooth_wheel_scroll.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ui/assets.dart';
 
@@ -29,6 +31,13 @@ const _testData = [
 ];
 
 class _GameDownloadState extends State<GameDownload> {
+  final _controller = SmoothScrollController(
+    motion: const WheelMotion.spring(
+      duration: Duration(milliseconds: 300),
+      bounce: 0.1,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme;
@@ -36,73 +45,110 @@ class _GameDownloadState extends State<GameDownload> {
   }
 
   Widget _buildCards(ColorScheme color) {
-    return ListView.builder(
-      itemCount: _testData.length,
-      physics: const BouncingScrollPhysics(
-        parent: AlwaysScrollableScrollPhysics(),
-      ),
-      padding: const .only(top: 8),
-      itemBuilder: (context, index) {
-        return _StaggeredCard(
-          index: index,
-          child: Padding(
-            padding: const .only(right: 8, left: 8),
-            child: Column(
-              children: [
-                Container(
-                  padding: const .all(5),
-                  color: color.onPrimary,
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 32,
-                        height: 32,
-                        child: Image.asset(
-                          Assets.assets.imgs.javaEditionIcon.keyName,
+    return Column(
+      children: [
+        Container(
+          margin: const .fromLTRB(8, 0, 8, 0),
+          color: color.surfaceContainerHigh,
+          height: 40,
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  decoration: InputDecoration(
+                    prefixIcon: Icon(Icons.search_sharp),
+                    suffixIcon: IconButton.filled(
+                      icon: Icon(
+                        Icons.send_and_archive_sharp,
+                        color: color.surfaceContainerHighest,
+                      ),
+                      padding: EdgeInsets.zero,
+                      iconSize: 20,
+                      tooltip: '搜索版本',
+                      onPressed: () {},
+                      style: IconButton.styleFrom(
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.zero,
                         ),
                       ),
-                      const SizedBox(width: 10),
-                      Text(
-                        _testData[index].$1,
-                        style: TextStyle(fontWeight: .bold),
+                    ),
+                    border: .none,
+                    hintText: '请输入搜索内容',
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            controller: _controller,
+            itemCount: _testData.length,
+            padding: const .only(top: 8),
+            itemBuilder: (context, index) {
+              return _StaggeredCard(
+                index: index,
+                child: Padding(
+                  padding: const .only(right: 8, left: 8),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const .all(5),
+                        color: color.onPrimary,
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 32,
+                              height: 32,
+                              child: Image.asset(
+                                Assets.assets.imgs.javaEditionIcon.keyName,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                              _testData[index].$1,
+                              style: TextStyle(fontWeight: .bold),
+                            ),
+                            const Spacer(),
+                            const Icon(Icons.keyboard_arrow_up_sharp),
+                          ],
+                        ),
                       ),
-                      const Spacer(),
-                      const Icon(Icons.keyboard_arrow_right),
+                      Container(
+                        color: color.surfaceContainerLow,
+                        margin: const .only(bottom: 5),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.access_time, size: 22),
+                              const SizedBox(width: 8),
+                              Text(_testData[index].$2),
+                              const Spacer(),
+                              IconButton.filled(
+                                icon: const Icon(Icons.cloud_download),
+                                padding: EdgeInsets.zero,
+                                iconSize: 20,
+                                tooltip: '下载游戏',
+                                onPressed: () {},
+                                style: IconButton.styleFrom(
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.zero,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                Container(
-                  color: color.surfaceContainerLow,
-                  margin: const .only(bottom: 5),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.access_time, size: 22),
-                        const SizedBox(width: 8),
-                        Text(_testData[index].$2),
-                        const Spacer(),
-                        IconButton.filled(
-                          icon: const Icon(Icons.cloud_download),
-                          padding: EdgeInsets.zero,
-                          iconSize: 20,
-                          tooltip: '下载游戏',
-                          onPressed: () {},
-                          style: IconButton.styleFrom(
-                            shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.zero,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+              );
+            },
           ),
-        );
-      },
+        ),
+      ],
     );
   }
 }
@@ -123,7 +169,7 @@ class _StaggeredCardState extends State<_StaggeredCard>
   late final Animation<double> _fade;
   late final Animation<Offset> _slide;
 
-  static const _staggerStep = Duration(milliseconds: 60);
+  static const _staggerStep = Duration(milliseconds: 5);
   static const _maxStaggerIndex = 8;
 
   @override
@@ -131,7 +177,7 @@ class _StaggeredCardState extends State<_StaggeredCard>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 380),
+      duration: const Duration(milliseconds: 300),
     );
     final curved = CurvedAnimation(
       parent: _controller,
