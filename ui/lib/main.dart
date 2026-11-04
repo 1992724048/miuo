@@ -2,7 +2,7 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:material_ui/material_ui.dart';
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:ui/pages/main_page.dart';
+import 'package:ui/pages/ui_page.dart';
 import 'package:window_manager/window_manager.dart';
 
 void main() async {
@@ -68,7 +68,7 @@ class UI extends StatelessWidget {
       //showPerformanceOverlay: kDebugMode,
       title: 'miuo',
       theme: light,
-      darkTheme: light,
+      darkTheme: dark,
       home: MainPage(),
     );
   }

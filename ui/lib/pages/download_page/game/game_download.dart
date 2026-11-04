@@ -41,62 +41,65 @@ class _GameDownloadState extends State<GameDownload> {
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
-      padding: const EdgeInsets.all(8),
+      padding: const .only(top: 8),
       itemBuilder: (context, index) {
         return _StaggeredCard(
           index: index,
-          child: Column(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                color: color.onPrimary,
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 32,
-                      height: 32,
-                      child: Image.asset(
-                        Assets.assets.imgs.javaEditionIcon.keyName,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      _testData[index].$1,
-                      style: TextStyle(fontWeight: .bold),
-                    ),
-                    const Spacer(),
-                    const Icon(Icons.keyboard_arrow_right),
-                  ],
-                ),
-              ),
-              Container(
-                color: color.surfaceContainerLow,
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 8),
+          child: Padding(
+            padding: const .only(right: 8, left: 8),
+            child: Column(
+              children: [
+                Container(
+                  padding: const .all(5),
+                  color: color.onPrimary,
                   child: Row(
                     children: [
-                      const Icon(Icons.access_time, size: 22),
-                      const SizedBox(width: 8),
-                      Text(_testData[index].$2),
-                      const Spacer(),
-                      IconButton.filled(
-                        icon: const Icon(Icons.cloud_download),
-                        padding: EdgeInsets.zero,
-                        iconSize: 20,
-                        tooltip: '下载游戏',
-                        onPressed: () {},
-                        style: IconButton.styleFrom(
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero,
-                          ),
+                      SizedBox(
+                        width: 32,
+                        height: 32,
+                        child: Image.asset(
+                          Assets.assets.imgs.javaEditionIcon.keyName,
                         ),
                       ),
+                      const SizedBox(width: 10),
+                      Text(
+                        _testData[index].$1,
+                        style: TextStyle(fontWeight: .bold),
+                      ),
+                      const Spacer(),
+                      const Icon(Icons.keyboard_arrow_right),
                     ],
                   ),
                 ),
-              ),
-              SizedBox(height: index == _testData.length - 1 ? 125 : 10),
-            ],
+                Container(
+                  color: color.surfaceContainerLow,
+                  margin: const .only(bottom: 5),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.access_time, size: 22),
+                        const SizedBox(width: 8),
+                        Text(_testData[index].$2),
+                        const Spacer(),
+                        IconButton.filled(
+                          icon: const Icon(Icons.cloud_download),
+                          padding: EdgeInsets.zero,
+                          iconSize: 20,
+                          tooltip: '下载游戏',
+                          onPressed: () {},
+                          style: IconButton.styleFrom(
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.zero,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },

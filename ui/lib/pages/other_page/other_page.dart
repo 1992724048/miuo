@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../floating_navigation.dart';
-
 class OtherPage extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _OtherPageState();
@@ -14,8 +12,10 @@ class _OtherPageState extends State<OtherPage> {
   }
 
   Widget _buildBottomBar() {
-    return FloatingNavigation(
-      elevation: 2,
+    return Text('data');
+    
+    /*FloatingNavigation(
+      elevation: 1,
       alignment: .bottomLeft,
       direction: .horizontal,
       items: [
@@ -49,6 +49,6 @@ class _OtherPageState extends State<OtherPage> {
         padding: const EdgeInsetsGeometry.only(bottom: 80),
         child: Text('data'),
       ),
-    );
+    )*/
   }
 }

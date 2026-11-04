@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../floating_navigation.dart';
-
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
 
@@ -16,8 +14,10 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildBottomBar() {
-    return FloatingNavigation(
-      elevation: 2,
+    return Text('data');
+    
+    /*FloatingNavigation(
+      elevation: 1,
       alignment: .bottomLeft,
       direction: .horizontal,
       items: [
@@ -44,6 +44,6 @@ class _SettingPageState extends State<SettingPage> {
         padding: const EdgeInsetsGeometry.only(bottom: 80),
         child: Text('data'),
       ),
-    );
+    )*/
   }
 }

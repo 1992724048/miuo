@@ -1,6 +1,6 @@
 import 'package:ui/assets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:ui/pages/tag.dart';
+import 'package:ui/widgets/tag.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'bottom_control.dart';
@@ -71,8 +71,6 @@ class _MainPageState extends State<MainPage> {
           const SizedBox(width: 10),
           const Text('MiUO Launcher', style: TextStyle(fontSize: 18)),
           const Spacer(),
-          const Tag('26.1R', radius: 0, insets: 6, size: 12),
-          const SizedBox(height: 20, child: VerticalDivider()),
         ],
       ),
     );
